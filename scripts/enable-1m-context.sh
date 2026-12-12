@@ -7,12 +7,13 @@
 #
 # and the shipped catalog caps every one of these models below that, so the
 # override cannot reach 1,050,000. GPT-6.2 Sol and GPT-6.1 Sol and Terra ship at a
-# 500000 window; GPT-6.2 Astra and the older models ship at 272000 (258400 after
-# codex's 95% headroom). Both GPT-6.2 models have a max_context_window of 872000.
+# 500000 window; GPT-6.3 Astra, GPT-6.2 Astra and the older models ship at 272000
+# (258400 after codex's 95% headroom). GPT-6.3 Astra and both GPT-6.2 models have a
+# max_context_window of 872000.
 # The cap itself lives in the model catalog, and the only supported way
 # to change it is to hand codex a whole catalog via `model_catalog_json`. That is
 # what this does: it has codex fetch its catalog afresh, copies that, raises the cap
-# on GPT-6.2 Astra and Sol, GPT-6.1 Sol and Terra, GPT-6 Astra, Sol and Luna,
+# on GPT-6.3 Astra, GPT-6.2 Astra and Sol, GPT-6.1 Sol and Terra, GPT-6 Astra, Sol and Luna,
 # and GPT-5.6 Sol, Terra and Luna
 # to 950,000, and points config.toml at the copy.
 #
@@ -24,7 +25,7 @@
 #
 # Run once. Re-run after a codex upgrade, and whenever OpenAI releases a model: the
 # copy is also codex's model list, so codex shows only the models it held the day
-# it was built. A later model (including GPT-6.2 Astra and Sol, released 2026-11-17)
+# it was built. A later model (GPT-6.3 Astra, say, or GPT-6.2 Astra and Sol)
 # stays out of every model picker until this runs again.
 #
 #   ./scripts/enable-1m-context.sh              raise the cap
@@ -142,7 +143,7 @@ cache, out_path, target, pick_path = sys.argv[1], sys.argv[2], int(sys.argv[3]),
 # new line is added here once it is. Each entry still matches as a
 # prefix, so a variant of a listed model (gpt-6-sol-*) is raised with it. Order is
 # the live check's preference.
-RAISE = ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-")
+RAISE = ("gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-")
 data = json.load(open(cache))
 models = data.get("models") or []
 if not models:
